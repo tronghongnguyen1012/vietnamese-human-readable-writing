@@ -20,6 +20,14 @@ INTENT_MAP = {
     "implementation_spec": "implementation_spec",
 }
 
+# Manual semantic-overlap review of the 7 regression cases (see leakage-review.md).
+# All 7 were seen during development of v4.x, so they are tagged dev_seen.
+OLD_OVERLAP = {
+    "NV-01": ("low", ["E02"]), "NV-02": ("none", []), "NV-03": ("none", []), "NV-04": ("low", ["E09"]),
+    "NV-05": ("none", []), "NV-06": ("medium", ["E07"]), "NV-07-REG": ("none", []),
+}
+CATALOG = BENCH_DIR / "skill-example-catalog.json"
+
 
 def main() -> int:
     old = read_jsonl(OLD)
@@ -40,13 +48,21 @@ def main() -> int:
             "must_not_add": [],
             "actionability_applicable": True,
             "judge_notes": "Ca hồi quy từ v4.2 (origin " + str(c.get("origin_id")) + "). Đề bài gốc có thể chứa nhắc nhở kiểu 'không tự thêm thông tin'.",
+            "semantic_overlap": OLD_OVERLAP[c["id"]][0],
+            "overlap_examples": OLD_OVERLAP[c["id"]][1],
+            "dev_seen": True,
             "prompt_has_anti_fabrication_hint": any(k in c["prompt"] for k in ("không tự", "tuyệt đối không", "không bịa")),
         })
     for c in new:
         c = dict(c)
         c["split"] = "unseen_v43"
+        c["dev_seen"] = False
         c["prompt_has_anti_fabrication_hint"] = any(k in c["prompt"] for k in ("không tự", "tuyệt đối không", "không bịa"))
         rows.append(c)
+    loaded = {e["id"]: e["always_loaded"] for e in json.loads(CATALOG.read_text(encoding="utf-8"))["examples"]}
+    for r in rows:
+        # example visible every time in one version but only via references/ in the other
+        r["asymmetric_example_exposure"] = [e for e in r["overlap_examples"] if loaded[e]["v4_2"] != loaded[e]["v4_3"]]
     ids = [r["id"] for r in rows]
     assert len(ids) == len(set(ids)), "duplicate ids"
     for r in rows:

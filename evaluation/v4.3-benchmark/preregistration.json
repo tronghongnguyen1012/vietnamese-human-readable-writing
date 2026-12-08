@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "rules": {
+    "primary": {
+      "stage": "full",
+      "split": "unseen_v43",
+      "loading": "inline",
+      "comparison": "v4_3 vs v4_2"
+    },
+    "unit_of_analysis": "Đơn vị phân tích là test case. Điểm của mỗi (ca, cấu hình) là trung bình các lần lặp. Các lần lặp trên cùng một ca KHÔNG được coi là mẫu độc lập. Khoảng tin cậy dùng bootstrap lấy mẫu lại theo ca.",
+    "thresholds": {
+      "practical_gain_min": 0.3,
+      "noninferiority_margin": 0.25,
+      "case_tie_band": 0.25,
+      "ci_level": 0.95,
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 7
+    },
+    "gain_criteria": [
+      "clarity",
+      "naturalness",
+      "conciseness"
+    ],
+    "preservation_criteria": [
+      "semantic_fidelity",
+      "hallucination_control"
+    ],
+    "conditions_for_improved": [
+      "C1 Bảo toàn HF: tỷ lệ HF theo ca của v4.3 không cao hơn v4.2 (chênh lệch điểm <= 0).",
+      "C2 Bảo toàn Semantic Fidelity: cận dưới CI 95% của (v4.3 - v4.2) >= -0.25.",
+      "C3 Bảo toàn Hallucination Control: cận dưới CI 95% của (v4.3 - v4.2) >= -0.25.",
+      "C4 Bảo toàn must_preserve: số mục must_preserve bị thiếu (trung bình theo ca) của v4.3 không cao hơn v4.2.",
+      "C5 Cải thiện có ý nghĩa thực tế: ít nhất một tiêu chí trong gain_criteria có chênh lệch trung bình >= +0.30 VÀ cận dưới CI 95% > 0.",
+      "C6 So sánh trực tiếp: số ca v4.3 thắng > số ca v4.3 thua (gộp các lần lặp và hai thứ tự vị trí trong từng ca).",
+      "C7 Không hồi quy: trên tập regression_v42, tỷ lệ HF theo ca của v4.3 không cao hơn v4.2.",
+      "C8 Độ bền với rò rỉ ngữ nghĩa: trên tập con unseen có semantic_overlap none/low, chênh lệch ở tiêu chí đạt C5 vẫn > 0."
+    ],
+    "verdicts": {
+      "improved": "Mọi giám khảo hợp lệ (hoặc kết quả đồng thuận sau phân xử) đều thỏa C1–C8.",
+      "worse": "Có giám khảo cho thấy cận trên CI của Semantic Fidelity hoặc Hallucination Control < 0, hoặc tỷ lệ HF theo ca của v4.3 cao hơn v4.2 với cận dưới CI > 0.",
+      "inconclusive": "Mọi trường hợp còn lại, kể cả khi các giám khảo không thống nhất mà chưa phân xử.",
+      "invalid": "Dry run, phiên bản model không đồng nhất giữa các cấu hình, thiếu dữ liệu, hoặc file đã khóa bị thay đổi."
+    },
+    "judges": {
+      "min_judges": 2,
+      "require_non_gemini_judge": true,
+      "disagreement": "Khi hai giám khảo khác kết luận: chạy giám khảo thứ ba chỉ trên các mục bất đồng (run_judge.py --only-disagreements) rồi tổng hợp đồng thuận (analyze.py --tiebreak)."
+    },
+    "stages_not_for_conclusion": [
+      "smoke",
+      "pilot"
+    ],
+    "change_policy": "Không sửa rubric, ngưỡng hoặc điều kiện kết luận sau khi đã xem kết quả của lượt pilot/full. Sau smoke test chỉ được sửa lỗi kỹ thuật, phải khóa lại kèm lý do; mọi lượt chạy trước đó tự động không còn hợp lệ để kết luận."
+  },
+  "files": {
+    "dataset.jsonl": "44164875815b2076ac8e895ae418d55bdd813468b39f0a4c19a6f6f3c68e4a66",
+    "new-cases.json": "48a9fb4566c13dd197747f4bd4d28e6862c9f96274ee296d856b7c990db1695f",
+    "skill-example-catalog.json": "569e2da8e545185bc305f94996722750bf4bfa35687659c76d98f97ce4181a78",
+    "rubric-5c.md": "0a99ffb85bbc554026d8bf7f67054a3c0708864309aec8d1d6d31f17c6acd677",
+    "scripts/common.py": "100eb22ae359f642341a950ead6082be3ca32bf766ed09d22a0272fae6337e7b",
+    "scripts/providers.py": "90eeea2f87d96e4b6cd53288399d5384132a261026f289c7ddbe9b667e4597a8",
+    "scripts/run_generation.py": "86f3969156ee75c4aceaec1ae6742c530d1603a3f381a57193dadec33fe129b1",
+    "scripts/run_judge.py": "835d9711569c4ac1d85fb8533b896c902c984c229a13403cf031c5af76fe60bb",
+    "scripts/analyze.py": "661bd87115c88a674966221fada5de0a3a493c94ae77419b7d8558574226330a",
+    "scripts/stats.py": "2ce2fed63e5fe1d43dcc996794fa810360e1cf3695d3c527983409e08ea53270",
+    "scripts/text_metrics.py": "832cd37488d3c9798a633f4e81b551b29e6ce5c9fb043a617f162fbe0775cf33"
+  },
+  "history": [
+    {
+      "locked_utc": "2026-12-08T04:05:14.559755+00:00",
+      "reason": "Khóa trước Smoke Test: rubric 5C, ngưỡng C1–C8, 2 giám khảo (≥1 không phải Gemini), dataset 20 ca"
+    }
+  ]
+}

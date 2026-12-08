@@ -1,0 +1,19 @@
+{
+  "_note": "Điền giá (USD cho 1 triệu token) từ trang giá chính thức của từng nhà cung cấp, kèm link và ngày kiểm tra. Repo cố ý để null: script không tự đoán giá. Tên model phải khớp chính xác với --model / --judge-model.",
+  "models": {
+    "<gemini-model-id dùng để sinh câu trả lời>": {
+      "input_per_mtok": null,
+      "output_per_mtok": null,
+      "thinking_per_mtok": null,
+      "source_url": "",
+      "checked_on": ""
+    },
+    "<model-id của giám khảo 1>": {
+      "input_per_mtok": null,
+      "output_per_mtok": null,
+      "thinking_per_mtok": null,
+      "source_url": "",
+      "checked_on": ""
+    }
+  }
+}

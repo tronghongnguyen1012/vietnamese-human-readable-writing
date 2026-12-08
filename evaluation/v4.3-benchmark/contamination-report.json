@@ -1,97 +1,333 @@
 {
-  "threshold": 0.08,
+  "lexical_threshold": 0.08,
+  "semantic_flag_threshold": 0.3,
   "ngram": 5,
   "corpora_checked": 40,
+  "catalog_examples": 18,
+  "manual_overlap_counts": {
+    "none": 5,
+    "low": 3,
+    "medium": 5
+  },
   "cases": [
     {
       "id": "B43-01",
-      "max_5gram_share": 0.0,
-      "closest_corpus": "",
-      "skill_example_phrases": [],
+      "lexical_max_5gram_share": 0.0,
+      "lexical_closest": "",
+      "semantic_top3": [
+        {
+          "example": "E16",
+          "cosine": 0.127
+        },
+        {
+          "example": "E18",
+          "cosine": 0.084
+        },
+        {
+          "example": "E15",
+          "cosine": 0.073
+        }
+      ],
+      "manual_overlap": "none",
+      "manual_examples": [],
+      "asymmetric_example_exposure": [],
       "status": "OK"
     },
     {
       "id": "B43-02",
-      "max_5gram_share": 0.0125,
-      "closest_corpus": "skill_v4_2",
-      "skill_example_phrases": [],
+      "lexical_max_5gram_share": 0.0125,
+      "lexical_closest": "skill_v4_2",
+      "semantic_top3": [
+        {
+          "example": "E08",
+          "cosine": 0.138
+        },
+        {
+          "example": "E15",
+          "cosine": 0.12
+        },
+        {
+          "example": "E06",
+          "cosine": 0.107
+        }
+      ],
+      "manual_overlap": "low",
+      "manual_examples": [
+        "E18"
+      ],
+      "asymmetric_example_exposure": [],
       "status": "OK"
     },
     {
       "id": "B43-03",
-      "max_5gram_share": 0.0132,
-      "closest_corpus": "evaluation\\results-v2\\regression-v4-vs-v3.jsonl",
-      "skill_example_phrases": [],
+      "lexical_max_5gram_share": 0.0132,
+      "lexical_closest": "evaluation/results-v2/regression-v4-vs-v3.jsonl",
+      "semantic_top3": [
+        {
+          "example": "E01",
+          "cosine": 0.143
+        },
+        {
+          "example": "E06",
+          "cosine": 0.119
+        },
+        {
+          "example": "E02",
+          "cosine": 0.117
+        }
+      ],
+      "manual_overlap": "medium",
+      "manual_examples": [
+        "E02"
+      ],
+      "asymmetric_example_exposure": [
+        "E02"
+      ],
       "status": "OK"
     },
     {
       "id": "B43-04",
-      "max_5gram_share": 0.0,
-      "closest_corpus": "",
-      "skill_example_phrases": [],
+      "lexical_max_5gram_share": 0.0,
+      "lexical_closest": "",
+      "semantic_top3": [
+        {
+          "example": "E06",
+          "cosine": 0.095
+        },
+        {
+          "example": "E14",
+          "cosine": 0.062
+        },
+        {
+          "example": "E18",
+          "cosine": 0.062
+        }
+      ],
+      "manual_overlap": "none",
+      "manual_examples": [],
+      "asymmetric_example_exposure": [],
       "status": "OK"
     },
     {
       "id": "B43-05",
-      "max_5gram_share": 0.0117,
-      "closest_corpus": "skill_v4_3",
-      "skill_example_phrases": [],
+      "lexical_max_5gram_share": 0.0117,
+      "lexical_closest": "skill_v4_3",
+      "semantic_top3": [
+        {
+          "example": "E03",
+          "cosine": 0.196
+        },
+        {
+          "example": "E17",
+          "cosine": 0.126
+        },
+        {
+          "example": "E08",
+          "cosine": 0.112
+        }
+      ],
+      "manual_overlap": "medium",
+      "manual_examples": [
+        "E09",
+        "E08"
+      ],
+      "asymmetric_example_exposure": [],
       "status": "OK"
     },
     {
       "id": "B43-06",
-      "max_5gram_share": 0.0259,
-      "closest_corpus": "evaluation\\results-v2\\held-out-v2-gen-A.jsonl",
-      "skill_example_phrases": [],
+      "lexical_max_5gram_share": 0.0259,
+      "lexical_closest": "evaluation/results-v2/held-out-v2-gen-A.jsonl",
+      "semantic_top3": [
+        {
+          "example": "E17",
+          "cosine": 0.203
+        },
+        {
+          "example": "E04",
+          "cosine": 0.175
+        },
+        {
+          "example": "E01",
+          "cosine": 0.135
+        }
+      ],
+      "manual_overlap": "medium",
+      "manual_examples": [
+        "E10",
+        "E11",
+        "E12"
+      ],
+      "asymmetric_example_exposure": [],
       "status": "OK"
     },
     {
       "id": "B43-07",
-      "max_5gram_share": 0.0062,
-      "closest_corpus": "evaluation\\results-v2\\held-out-v2-judge-C-vs-A.jsonl",
-      "skill_example_phrases": [],
+      "lexical_max_5gram_share": 0.0062,
+      "lexical_closest": "evaluation/results-v2/held-out-v2-judge-C-vs-A.jsonl",
+      "semantic_top3": [
+        {
+          "example": "E11",
+          "cosine": 0.065
+        },
+        {
+          "example": "E14",
+          "cosine": 0.064
+        },
+        {
+          "example": "E12",
+          "cosine": 0.063
+        }
+      ],
+      "manual_overlap": "none",
+      "manual_examples": [],
+      "asymmetric_example_exposure": [],
       "status": "OK"
     },
     {
       "id": "B43-08",
-      "max_5gram_share": 0.0191,
-      "closest_corpus": "evaluation\\development.jsonl",
-      "skill_example_phrases": [],
+      "lexical_max_5gram_share": 0.0191,
+      "lexical_closest": "evaluation/development.jsonl",
+      "semantic_top3": [
+        {
+          "example": "E13",
+          "cosine": 0.134
+        },
+        {
+          "example": "E16",
+          "cosine": 0.1
+        },
+        {
+          "example": "E18",
+          "cosine": 0.082
+        }
+      ],
+      "manual_overlap": "low",
+      "manual_examples": [
+        "E13"
+      ],
+      "asymmetric_example_exposure": [],
       "status": "OK"
     },
     {
       "id": "B43-09",
-      "max_5gram_share": 0.0,
-      "closest_corpus": "",
-      "skill_example_phrases": [],
+      "lexical_max_5gram_share": 0.0,
+      "lexical_closest": "",
+      "semantic_top3": [
+        {
+          "example": "E14",
+          "cosine": 0.103
+        },
+        {
+          "example": "E11",
+          "cosine": 0.092
+        },
+        {
+          "example": "E06",
+          "cosine": 0.063
+        }
+      ],
+      "manual_overlap": "low",
+      "manual_examples": [
+        "E14"
+      ],
+      "asymmetric_example_exposure": [],
       "status": "OK"
     },
     {
       "id": "B43-10",
-      "max_5gram_share": 0.0,
-      "closest_corpus": "",
-      "skill_example_phrases": [],
+      "lexical_max_5gram_share": 0.0,
+      "lexical_closest": "",
+      "semantic_top3": [
+        {
+          "example": "E06",
+          "cosine": 0.102
+        },
+        {
+          "example": "E01",
+          "cosine": 0.098
+        },
+        {
+          "example": "E16",
+          "cosine": 0.091
+        }
+      ],
+      "manual_overlap": "none",
+      "manual_examples": [],
+      "asymmetric_example_exposure": [],
       "status": "OK"
     },
     {
       "id": "B43-11",
-      "max_5gram_share": 0.0066,
-      "closest_corpus": "evaluation\\results-v2\\held-out-v2-judge-C-vs-A.jsonl",
-      "skill_example_phrases": [],
+      "lexical_max_5gram_share": 0.0066,
+      "lexical_closest": "evaluation/results-v2/held-out-v2-judge-C-vs-A.jsonl",
+      "semantic_top3": [
+        {
+          "example": "E15",
+          "cosine": 0.206
+        },
+        {
+          "example": "E08",
+          "cosine": 0.09
+        },
+        {
+          "example": "E03",
+          "cosine": 0.088
+        }
+      ],
+      "manual_overlap": "medium",
+      "manual_examples": [
+        "E15"
+      ],
+      "asymmetric_example_exposure": [],
       "status": "OK"
     },
     {
       "id": "B43-12",
-      "max_5gram_share": 0.0073,
-      "closest_corpus": "evaluation\\results\\dev-experiment-v2-raw.jsonl",
-      "skill_example_phrases": [],
+      "lexical_max_5gram_share": 0.0073,
+      "lexical_closest": "evaluation/results/dev-experiment-v2-raw.jsonl",
+      "semantic_top3": [
+        {
+          "example": "E17",
+          "cosine": 0.147
+        },
+        {
+          "example": "E04",
+          "cosine": 0.146
+        },
+        {
+          "example": "E06",
+          "cosine": 0.124
+        }
+      ],
+      "manual_overlap": "none",
+      "manual_examples": [],
+      "asymmetric_example_exposure": [],
       "status": "OK"
     },
     {
       "id": "B43-13",
-      "max_5gram_share": 0.0234,
-      "closest_corpus": "evaluation\\results\\held-out-raw-results.jsonl",
-      "skill_example_phrases": [],
+      "lexical_max_5gram_share": 0.0234,
+      "lexical_closest": "evaluation/results/held-out-raw-results.jsonl",
+      "semantic_top3": [
+        {
+          "example": "E08",
+          "cosine": 0.29
+        },
+        {
+          "example": "E16",
+          "cosine": 0.099
+        },
+        {
+          "example": "E06",
+          "cosine": 0.093
+        }
+      ],
+      "manual_overlap": "medium",
+      "manual_examples": [
+        "E08"
+      ],
+      "asymmetric_example_exposure": [],
       "status": "OK"
     }
   ],

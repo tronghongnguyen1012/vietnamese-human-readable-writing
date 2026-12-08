@@ -14,7 +14,7 @@ import random
 import statistics as st
 from collections import defaultdict
 
-from common import BENCH_DIR, CRITERIA, load_dataset, read_jsonl, write_json
+from common import CRITERIA, load_dataset, read_jsonl, run_dir_for, write_json
 
 LABELS = ["A", "B", "C"]
 
@@ -78,8 +78,9 @@ def main() -> int:
     ap.add_argument("--repeat", type=int, default=1)
     ap.add_argument("--seed", type=int, default=4242)
     ap.add_argument("--unblind", action="store_true")
+    ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
-    run_dir = BENCH_DIR / "runs" / args.run_id
+    run_dir = run_dir_for(args.run_id, args.dry_run)
     unblind(run_dir) if args.unblind else build(run_dir, args.repeat, args.seed)
     return 0
 
