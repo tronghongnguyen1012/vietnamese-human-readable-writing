@@ -4,6 +4,20 @@ Tài liệu ghi nhận quá trình tiến hóa của **Vietnamese Human-Readable
 
 ---
 
+## `v4.3.0-beta` — Viết lại `SKILL.md` bằng chính văn phong skill hướng tới
+
+Bản này không thêm hay bỏ quy tắc nào của `v4.2.0-beta`. Thay đổi nằm ở cách diễn đạt, vì mô hình thường bắt chước giọng văn của chính lời hướng dẫn.
+
+- **Viết lại `SKILL.md` cho dễ đọc:** câu ngắn, rõ ai làm gì, bỏ cụm danh từ chồng lớp. Các thuật ngữ như Progressive Disclosure, register, Đề–Thuyết, Tác thể, BLUF được thay bằng lời giải thích tiếng Việt.
+- **Thêm mục "Hai quy tắc quan trọng nhất":** không tự điền chỗ nguồn bỏ trống, và không đổi nghĩa khi đổi câu chữ. Mỗi quy tắc kèm lý do. Danh sách những thứ phải giữ nguyên được gom về một chỗ.
+- **Giảm nhấn mạnh:** số cụm in đậm trong `SKILL.md` giảm từ 42 xuống 14; bỏ các từ "tuyệt đối", "100%" trong `SKILL.md` và `references/`, chỉ giữ mức nhấn cho hai quy tắc chính.
+- **Đưa ví dụ vào file chính:** bảng sửa câu chuyển từ `vietnamese-clarity-and-style.md` sang mục 5 của `SKILL.md`, kèm ví dụ sai về tự điền chỗ trống. Như vậy ví dụ có tác dụng cả khi AI không mở file tham chiếu.
+- **Gom 5 loại việc thành một bảng:** gồm trò chuyện, văn bản gửi người đọc cuối, đặc tả, rà soát và giải thích.
+- **Sửa phần mô tả (description):** đưa "Vietnamese" lên đầu để skill bật chính xác hơn.
+- **Chưa đánh giá lại:** bản này chưa chạy lại 7 ca `native-validation-dataset.jsonl` của `v4.2`. Cần chạy lại để xác nhận không có lỗi hồi quy trước khi phát hành.
+
+---
+
 ## `v4.2.0-beta` — Communication-First Refinement on `v4.1` Core
 
 Bản phát hành tích hợp có chọn lọc các cải tiến từ hai vòng nghiên cứu đã lưu trữ — **Semantic Reconstruction** (tag [`archive/experiment-semantic-reconstruction`](https://github.com/tronghongnguyen1012/vietnamese-human-readable-writing/tree/archive/experiment-semantic-reconstruction), [`275ce12b`](https://github.com/tronghongnguyen1012/vietnamese-human-readable-writing/commit/275ce12b03ca40299a65eb13166407dd893dd96c)) và **V5 Communication-First** (tag [`archive/experiment-v5-communication-first`](https://github.com/tronghongnguyen1012/vietnamese-human-readable-writing/tree/archive/experiment-v5-communication-first), [`3f1c3d5c`](https://github.com/tronghongnguyen1012/vietnamese-human-readable-writing/commit/3f1c3d5c95f6290bc4c9fdb47450db1825589389)) — trực tiếp trên nền `SKILL.md` v4.1 (không dùng nguyên mẫu tối giản V5-A/V5-B làm bản phát hành chính thức nhằm giữ trọn chiều sâu và độ linh hoạt ngữ cảnh của v4.1; `validate_datasets.py --check-skill` PASS, `91` dòng / `12.900` bytes):

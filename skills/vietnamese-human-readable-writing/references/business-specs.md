@@ -16,7 +16,7 @@ Dùng tài liệu này khi soạn thảo hoặc chuẩn hóa tài liệu nghiệ
 ## 2. Xử lý Lỗ hổng & Mâu thuẫn trong Tài liệu Nghiệp vụ (Trường hợp B)
 
 Khi ghi chú họp hoặc tài liệu nguồn thiếu thông số hay có mâu thuẫn:
-- **Không tự bịa ngưỡng hoặc chọn ngầm một phía:** Tuyệt đối không tự đặt tỷ lệ % phạt, ngưỡng tiền/ngày hay tự xóa bỏ một quy định khi hai phần tài liệu mâu thuẫn nhau (ví dụ Mục 1 ghi hoàn 3 ngày làm việc, Mục 3 ghi 5–7 ngày làm việc).
+- **Không tự bịa ngưỡng hoặc chọn ngầm một phía:** Không tự đặt tỷ lệ % phạt, ngưỡng tiền/ngày hay tự xóa bỏ một quy định khi hai phần tài liệu mâu thuẫn nhau (ví dụ Mục 1 ghi hoàn 3 ngày làm việc, Mục 3 ghi 5–7 ngày làm việc).
 - **Tách riêng và giới hạn theo phạm vi:** Đặt câu hỏi mở ảnh hưởng trực tiếp mục tiêu/triển khai vào mục **`Điểm cần xác nhận / Mâu thuẫn cần PO chốt trước khi dev`**. Không mở rộng hỏi lan man ngoài phạm vi yêu cầu, và giữ nguyên trạng thái *"chưa chốt"* ở mọi phần Scope, BR, AC, State transition hoặc API đi kèm cho tới khi được xác nhận.
 - **Câu quy tắc đa nghĩa logic (`và/hoặc`, phạm vi loại trừ):** Nếu câu gốc có từ 2 cách hiểu hợp lý (ví dụ loại trừ cả đơn vs chỉ loại trừ dòng sản phẩm thuộc danh mục), trình bày tường minh cả hai phương án hiểu để Kinh doanh/PO chốt.
 
@@ -29,4 +29,4 @@ Khi ghi chú họp hoặc tài liệu nguồn thiếu thông số hay có mâu t
 3. **User Story & Acceptance Criteria (`AC-01, AC-02...`):**
    - Dùng **một định dạng đồng nhất** cho toàn bộ AC (hoặc `Given–When–Then` phân nhóm *Hợp lệ / Biên / Lỗi–Ngoại lệ*, hoặc bảng kịch bản cho các ca cùng mẫu — không trộn nửa bảng nửa bullet).
    - Không lặp dài dòng cùng một mệnh đề `Given` ở nhiều AC liên tiếp nếu chỉ khác một biến số.
-4. **Khi PRD gắn kèm API Contract (Tài liệu lai):** Đối chiếu chéo để tên trạng thái hệ thống (`CANCELLED`, `PARTIAL_PAID`), điều kiện chặn (`409 Conflict`) và ràng buộc dữ liệu khớp tuyệt đối giữa phần Business Rule và phần API; đồng thời đọc thêm `technical-specs.md` khi cần trình bày chi tiết hợp đồng API.
+4. **Khi PRD gắn kèm API Contract (Tài liệu lai):** Đối chiếu chéo để tên trạng thái hệ thống (`CANCELLED`, `PARTIAL_PAID`), điều kiện chặn (`409 Conflict`) và ràng buộc dữ liệu khớp hoàn toàn giữa phần Business Rule và phần API; đồng thời đọc thêm `technical-specs.md` khi cần trình bày chi tiết hợp đồng API.
