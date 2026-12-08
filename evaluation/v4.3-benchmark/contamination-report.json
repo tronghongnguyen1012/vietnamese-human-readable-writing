@@ -1,0 +1,99 @@
+{
+  "threshold": 0.08,
+  "ngram": 5,
+  "corpora_checked": 40,
+  "cases": [
+    {
+      "id": "B43-01",
+      "max_5gram_share": 0.0,
+      "closest_corpus": "",
+      "skill_example_phrases": [],
+      "status": "OK"
+    },
+    {
+      "id": "B43-02",
+      "max_5gram_share": 0.0125,
+      "closest_corpus": "skill_v4_2",
+      "skill_example_phrases": [],
+      "status": "OK"
+    },
+    {
+      "id": "B43-03",
+      "max_5gram_share": 0.0132,
+      "closest_corpus": "evaluation\\results-v2\\regression-v4-vs-v3.jsonl",
+      "skill_example_phrases": [],
+      "status": "OK"
+    },
+    {
+      "id": "B43-04",
+      "max_5gram_share": 0.0,
+      "closest_corpus": "",
+      "skill_example_phrases": [],
+      "status": "OK"
+    },
+    {
+      "id": "B43-05",
+      "max_5gram_share": 0.0117,
+      "closest_corpus": "skill_v4_3",
+      "skill_example_phrases": [],
+      "status": "OK"
+    },
+    {
+      "id": "B43-06",
+      "max_5gram_share": 0.0259,
+      "closest_corpus": "evaluation\\results-v2\\held-out-v2-gen-A.jsonl",
+      "skill_example_phrases": [],
+      "status": "OK"
+    },
+    {
+      "id": "B43-07",
+      "max_5gram_share": 0.0062,
+      "closest_corpus": "evaluation\\results-v2\\held-out-v2-judge-C-vs-A.jsonl",
+      "skill_example_phrases": [],
+      "status": "OK"
+    },
+    {
+      "id": "B43-08",
+      "max_5gram_share": 0.0191,
+      "closest_corpus": "evaluation\\development.jsonl",
+      "skill_example_phrases": [],
+      "status": "OK"
+    },
+    {
+      "id": "B43-09",
+      "max_5gram_share": 0.0,
+      "closest_corpus": "",
+      "skill_example_phrases": [],
+      "status": "OK"
+    },
+    {
+      "id": "B43-10",
+      "max_5gram_share": 0.0,
+      "closest_corpus": "",
+      "skill_example_phrases": [],
+      "status": "OK"
+    },
+    {
+      "id": "B43-11",
+      "max_5gram_share": 0.0066,
+      "closest_corpus": "evaluation\\results-v2\\held-out-v2-judge-C-vs-A.jsonl",
+      "skill_example_phrases": [],
+      "status": "OK"
+    },
+    {
+      "id": "B43-12",
+      "max_5gram_share": 0.0073,
+      "closest_corpus": "evaluation\\results\\dev-experiment-v2-raw.jsonl",
+      "skill_example_phrases": [],
+      "status": "OK"
+    },
+    {
+      "id": "B43-13",
+      "max_5gram_share": 0.0234,
+      "closest_corpus": "evaluation\\results\\held-out-raw-results.jsonl",
+      "skill_example_phrases": [],
+      "status": "OK"
+    }
+  ],
+  "status": "PASS"
+}
