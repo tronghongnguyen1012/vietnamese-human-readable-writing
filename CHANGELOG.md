@@ -4,6 +4,15 @@ Tài liệu ghi nhận quá trình tiến hóa của **Vietnamese Human-Readable
 
 ---
 
+## `v4.4.0-beta` — Tránh cách viết máy móc
+
+- **Thêm bước 4 "Tránh cách viết máy móc" vào mục 4 của `SKILL.md`:** hạn chế dấu gạch ngang dài để chèn ý, các công thức như "không chỉ… mà còn…", định dạng không cần thiết, chia ý cân đối một cách gượng ép, và câu khen hoặc kết luận kiểu khẩu hiệu. Đây là thói quen cần hạn chế, không phải danh sách cấm.
+- Bước "Kiểm tra lại trước khi gửi" chuyển thành bước 5.
+- Bỏ dấu gạch ngang dài trong một ví dụ ở mục 5 để ví dụ khớp với quy tắc mới.
+- **Chưa đánh giá lại** với dữ liệu thật.
+
+---
+
 ## `v4.3.0-beta` — Viết lại `SKILL.md` bằng chính văn phong skill hướng tới
 
 Bản này không thêm hay bỏ quy tắc nào của `v4.2.0-beta`. Thay đổi nằm ở cách diễn đạt, vì mô hình thường bắt chước giọng văn của chính lời hướng dẫn.
