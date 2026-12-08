@@ -1,4 +1,4 @@
-# Rõ Nghĩa Ngữ Nghĩa, Biên Tập An Toàn và Chống Độ Rõ Giả Tạo (v4.2.0-beta)
+# Rõ Nghĩa Ngữ Nghĩa, Biên Tập An Toàn và Chống Độ Rõ Giả Tạo (v4.3.0-beta)
 
 Dùng tài liệu này khi biên tập văn bản tiếng Việt mắc lỗi câu nặng nề, dịch sát, danh từ hóa rỗng, hoặc khi **tài liệu nguồn thiếu dữ kiện / mơ hồ / mâu thuẫn**.
 
@@ -14,7 +14,7 @@ Nguồn đã cung cấp đủ tác thể, hành động, đối tượng, điề
 
 ### Trường hợp B — Bản thân nguồn thiếu thông tin hoặc tự mâu thuẫn
 Nguồn thiếu tác thể thực hiện, đối tượng chịu tác động, điều kiện kích hoạt, quy tắc tính kết quả, chứa đại từ quy chiếu đa nghĩa không phân giải được từ ngữ cảnh, hoặc hai mục trong cùng tài liệu mâu thuẫn nhau.
-- **Điều cấm tuyệt đối (False Clarity):** Không tự điền tên phân hệ, giao thức, ngưỡng số hay âm thầm chọn một phía để viết thành câu có vẻ rõ ràng trơn tru.
+- **Không tạo độ rõ giả tạo:** Không tự điền tên phân hệ, giao thức, ngưỡng số hay âm thầm chọn một phía để viết thành câu có vẻ rõ ràng trơn tru.
   - *Ví dụ sai:* Nguồn ghi `"Hệ thống thực hiện đồng bộ trạng thái giao dịch giữa các phân hệ liên quan nhằm đảm bảo tính nhất quán."` → Viết lại thành `"PAY gửi trạng thái thanh toán cho OMS qua webhook."` (tự bịa phân hệ, hướng truyền và giao thức).
 - **4 chế độ xử lý cho Trường hợp B:**
   1. **Giữ nguyên phần chắc chắn + Gắn Gap Marker / Câu hỏi chốt *(cho Review & Đặc tả triển khai)*:** Viết gọn phần đã xác định được từ nguồn, liệt kê ngắn gọn đúng các tham số còn khuyết (`Ai gửi cho ai? Khi nào kích hoạt? Giao thức gì? Lỗi xử lý ra sao?`). **Lưu ý với thành phẩm cho người đọc cuối (thông báo, email, tài liệu hướng dẫn):** không tự động gắn khối kiểm tra điểm thiếu xuống cuối bài; giữ nguyên mức độ bất định của nguồn trong câu chữ tự nhiên, trừ trường hợp thiếu sót nghiêm trọng gây rủi ro vận hành hoặc hiểu nhầm nghĩa vụ.
@@ -30,14 +30,7 @@ Nguồn thiếu tác thể thực hiện, đối tượng chịu tác động, �
 - **Tách phạm vi phủ định `"không ... và ..."`:** Không nối thẳng vế phủ định với vế khẳng định bằng `"và"` — tách thành `, đồng thời giới hạn...` hoặc tách câu riêng.
 - **Chế độ Biên tập Nhẹ (Light Edit) vs Tái cấu trúc theo nghĩa:** Khi câu gốc đã rõ tác thể, đúng ngữ pháp, tự nhiên và đúng giọng tác giả, **không sửa chỉ để đổi từ đồng nghĩa**. Ngược lại, khi văn bản gốc mắc nặng lỗi hành chính rườm rà hoặc rối cấu trúc, đừng chỉ vá 2–3 từ trên bộ khung cũ — hãy hiểu trọn thông điệp rồi tái tạo lại câu mạch lạc theo nhu cầu người đọc, đồng thời giữ đúng thuật ngữ nghiệp vụ (ví dụ `"đối soát"` trong tài liệu tài chính).
 
-### Bảng Chữa nhanh Các Mẫu Câu Phổ biến
-
-| Mẫu lỗi hay gặp | Hướng sửa trực tiếp |
-|---|---|
-| `Phân hệ X cung cấp năng lực xử lý việc Y nhằm đáp ứng Z` | `Phân hệ X xử lý [hành động Y] để đáp ứng [mục tiêu Z].` |
-| `Hỗ trợ phân bổ giá trị thanh toán bằng tối đa 3 phương thức cho một đơn hàng đơn lẻ, trừ đơn dưới mức sàn` | `Cho phép thanh toán một đơn hàng bằng tối đa 3 phương thức; không áp dụng cho đơn dưới mức sàn.` |
-| `Lỗi được gây ra bởi token đã bị hết hạn một cách bất ngờ` | `Lỗi xảy ra do token hết hạn đột ngột.` |
-| `Các webhook sẽ tạm hoãn.` *(nguồn thiếu bối cảnh)* | `Hệ thống tạm hoãn gửi webhook *(chưa rõ thời điểm, nguyên nhân và việc có tự gửi lại hay không — cần xác nhận)*.` |
+Bảng ví dụ sửa câu thường gặp nằm ở mục 5 của `SKILL.md`.
 
 ---
 
