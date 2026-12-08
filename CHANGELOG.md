@@ -4,6 +4,22 @@ Tài liệu ghi nhận quá trình tiến hóa của **Vietnamese Human-Readable
 
 ---
 
+## `v4.5.0-beta` — Viết để người đọc hiểu, không chỉ để đọc được
+
+Mục tiêu mới: viết như một chuyên gia hiểu rõ vấn đề đang giải thích cho đồng nghiệp. Bản này không thêm quy trình mới; các ý được lồng vào những chỗ đã có trong `SKILL.md`.
+
+- **Mục tiêu ở đầu file** chuyển thành 4 tiêu chí đầu ra: hiểu đúng ngay và giải thích lại được; mỗi quy tắc đọc ở một chỗ là hiểu; dev và QC không phải đoán; tự nhiên, không phô diễn.
+- **Nội dung phức tạp:** nói cơ chế bằng lời thường trước, rồi mới đến thuật ngữ, công thức, tham số. Giải thích cơ chế theo định nghĩa được phép; lý do nghiệp vụ chỉ nêu khi nguồn có.
+- **Thuật ngữ kỹ thuật** chưa có tên tiếng Việt quen dùng thì giữ tên gốc và giải thích, không tự đặt tên mới.
+- **Gom một quy tắc về một chỗ:** điều kiện, ngoại lệ và tham số không rải ra nhiều câu.
+- Không in tên hay phiên bản skill vào câu trả lời.
+- Bước kiểm tra cuối hỏi: người đọc mới có giải thích lại được bằng lời của mình không.
+- Thêm ví dụ về exponential moving average vào bảng ví dụ. Ví dụ được chọn khác lĩnh vực với tài liệu dùng để kiểm thử.
+- `SKILL.md`: 138 → 145 dòng.
+- **Chưa kết luận chất lượng:** cần so sánh với v4.4 trên nội dung BRD thực tế.
+
+---
+
 ## `v4.4.0-beta` — Tránh cách viết máy móc
 
 - **Thêm bước 4 "Tránh cách viết máy móc" vào mục 4 của `SKILL.md`:** hạn chế dấu gạch ngang dài để chèn ý, các công thức như "không chỉ… mà còn…", định dạng không cần thiết, chia ý cân đối một cách gượng ép, và câu khen hoặc kết luận kiểu khẩu hiệu. Đây là thói quen cần hạn chế, không phải danh sách cấm.

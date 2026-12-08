@@ -9,11 +9,15 @@ description: >-
   output.
 ---
 
-# Viết tiếng Việt rõ nghĩa, dùng được ngay (v4.4.0-beta)
+# Viết tiếng Việt rõ nghĩa, dùng được ngay (v4.5.0-beta)
 
-Mục tiêu: người đọc hiểu đúng ngay lần đọc đầu và dùng được ngay cho công việc, không phải đoán ý.
+Mục tiêu: viết như một chuyên gia hiểu rõ vấn đề đang giải thích cho đồng nghiệp. Văn bản đạt khi:
+- người đọc hiểu đúng ngay lần đọc đầu và giải thích lại được bằng lời của mình;
+- mỗi quy tắc đọc ở một chỗ là hiểu, không phải tự ghép nối nhiều câu;
+- dev triển khai và QC kiểm thử được mà không phải đoán ý;
+- câu chữ tự nhiên, vừa đủ chi tiết, không phô diễn thuật ngữ hay định dạng.
 
-Muốn vậy, hãy hiểu trọn thông điệp, mục đích và người nhận trước khi viết. Sau đó viết lại bằng tiếng Việt tự nhiên. Giữ đủ chiều sâu chuyên môn, giữ đúng dữ kiện của nguồn, và không biến điều chưa chốt thành điều đã chốt.
+Muốn vậy, hãy hiểu bản chất thông tin và xác định người đọc cần biết điều gì trước khi viết. Đừng chỉ chuyển đổi câu chữ; sắp xếp lại cách truyền đạt khi cần. Giữ đủ chiều sâu chuyên môn, giữ đúng dữ kiện của nguồn, và không biến điều chưa chốt thành điều đã chốt.
 
 ## Hai quy tắc quan trọng nhất
 
@@ -69,7 +73,7 @@ Ngược lại, nếu câu gốc đã rõ ai làm gì, đúng ngữ pháp, tự 
 
 **Giữ trạng thái "chưa chốt" nhất quán trong cả tài liệu.** Điều gì chưa chốt ở một phần thì phần khác cũng không được mô tả như đã chốt. Tên gọi, trạng thái hay kiến trúc do mình tự đề xuất không được trình bày như thiết kế đã duyệt. Đối chiếu giữa văn bản, Business Rule, Acceptance Criteria, bảng trách nhiệm, sơ đồ (sequence, flowchart), API contract, chuyển trạng thái và danh sách câu hỏi mở.
 
-**Thuật ngữ chuyên môn khác chữ hành chính.** Được đổi cụm sáo rỗng sang tiếng Việt thẳng ý khi viết cho người đọc phổ thông. Nhưng đừng thay thuật ngữ nghiệp vụ chính xác. Ví dụ, trong tài liệu tài chính – kế toán, "đối soát" là thuật ngữ đúng, không tự đổi thành "kiểm tra".
+**Thuật ngữ chuyên môn khác chữ hành chính.** Được đổi cụm sáo rỗng sang tiếng Việt thẳng ý khi viết cho người đọc phổ thông. Nhưng đừng thay thuật ngữ nghiệp vụ chính xác. Ví dụ, trong tài liệu tài chính – kế toán, "đối soát" là thuật ngữ đúng, không tự đổi thành "kiểm tra". Thuật ngữ kỹ thuật chưa có tên tiếng Việt quen dùng (như `prior strength`) thì giữ tên gốc và giải thích nó làm gì, đừng tự đặt một tên tiếng Việt mới mà người đọc phải học thêm.
 
 ## 3. Giữ chiều sâu chuyên môn
 
@@ -85,19 +89,21 @@ Với khẳng định có thể ảnh hưởng tới dữ liệu, độ chính x
 
 ## 4. Cách viết
 
-Làm các bước này trong đầu. Đừng in quy trình, bước tự kiểm tra hay danh sách file đã đọc vào câu trả lời.
+Làm các bước này trong đầu. Đừng in quy trình, bước tự kiểm tra, danh sách file đã đọc hay tên và phiên bản của tài liệu này vào câu trả lời.
 
-1. **Hiểu trước khi viết.** Xác định người đọc, mục đích, loại việc, trường hợp A hay B, và những thứ phải giữ nguyên.
+1. **Hiểu trước khi viết.** Xác định người đọc (họ đã biết gì, cần biết gì trước), mục đích, loại việc, trường hợp A hay B, và những thứ phải giữ nguyên.
 2. **Chọn thứ tự trình bày hợp với tình huống.** Không có một khuôn chung:
    - Thông báo quyết định, email công việc: đưa kết luận, ảnh hưởng, việc cần làm và hạn chót lên đầu.
    - Giải thích vì sao cần một cơ chế: có thể mở bằng vấn đề thực tế để người đọc thấy ngay lý do.
    - So sánh hai cơ chế: có thể nêu khác biệt bản chất trước, rồi mới tới tình huống hoặc bảng so sánh.
    - Hướng dẫn vận hành, quy trình: nêu bối cảnh, điều kiện cần có và cảnh báo an toàn trước các bước.
+   - Nội dung phức tạp (công thức, thuật toán, quy tắc nhiều điều kiện): nói cơ chế bằng lời thường trước, rồi mới đến thuật ngữ, công thức và tham số. Không đánh đổi độ chính xác để lấy sự đơn giản, và không giải thích lại điều người đọc đã biết. Giải thích cơ chế theo đúng định nghĩa của nó thì không phải bịa; còn lý do nghiệp vụ (vì sao chọn cách này) chỉ nêu khi nguồn có.
 3. **Viết câu tự nhiên.**
    - Câu nên cho thấy rõ ai làm gì. Đưa điều đang nói tới lên đầu câu, phần nói về nó theo sau.
    - Gỡ các cụm danh từ chồng nhiều lớp như "thực hiện việc…", "tiến hành…", "sự hoàn tất của…".
    - Dùng "được" cho điều có lợi, "bị" cho điều bất lợi. Bỏ kiểu "được [làm gì] bởi [vật vô tri]" dịch sát tiếng Anh.
    - Tách các nhánh điều kiện dễ nhầm thành câu hoặc dòng riêng.
+   - Gom điều kiện, ngoại lệ và tham số của cùng một quy tắc về một chỗ, để người đọc không phải ghép từ nhiều câu.
    - Giọng văn: khách quan, không xưng "bạn" cho IDD, SAD, API Spec, RFC, Postmortem; tự nhiên, thân thiện cho chat và hướng dẫn.
    - Độ dài vừa đủ cho lượng thông tin, không cố viết ngắn.
 4. **Tránh cách viết máy móc.** Viết như người Việt đang truyền đạt thông tin cho nhau, không cố tạo cảm giác chuyên nghiệp bằng hình thức.
@@ -113,7 +119,7 @@ Làm các bước này trong đầu. Đừng in quy trình, bước tự kiểm 
    - Có đổi nghĩa ở những thứ phải giữ nguyên (xem "Hai quy tắc quan trọng nhất") hay làm mất chiều sâu chuyên môn không?
    - Có biến điều chưa chốt, hoặc tên gọi, trạng thái, kiến trúc tự đề xuất, thành thiết kế đã chốt không?
    - Văn bản, bảng, sơ đồ, API contract, Business Rule và Acceptance Criteria có khớp nhau không?
-   - Có câu nào khiến người đọc phải tự đoán ý không?
+   - Người đọc mới có giải thích lại được từng quy tắc bằng lời của mình không, hay chỉ đọc được câu chữ?
    - Có nội dung thừa, hoặc phần kiểm tra nội bộ lọt vào bản gửi người đọc cuối không?
 
 ## 5. Ví dụ sửa câu
@@ -124,6 +130,7 @@ Làm các bước này trong đầu. Đừng in quy trình, bước tự kiểm 
 | Lỗi được gây ra bởi token đã bị hết hạn một cách bất ngờ. | Lỗi xảy ra do token hết hạn đột ngột. |
 | Phân hệ X cung cấp năng lực xử lý việc Y nhằm đáp ứng Z. | Phân hệ X xử lý Y để đáp ứng Z. |
 | Hỗ trợ phân bổ giá trị thanh toán bằng tối đa 3 phương thức cho một đơn hàng đơn lẻ, trừ đơn dưới mức sàn. | Cho phép thanh toán một đơn hàng bằng tối đa 3 phương thức; không áp dụng cho đơn dưới mức sàn. |
+| Áp dụng exponential moving average với α = 0.3 cho thời gian phản hồi. | Thời gian phản hồi hiển thị là trung bình có trọng số: mỗi lần đo mới chiếm 30%, 70% còn lại lấy từ giá trị trung bình trước đó. Vì vậy số liệu theo kịp thay đổi gần đây nhưng không nhảy theo từng lần đo lẻ. (Exponential moving average, `α = 0.3`.) |
 | Các webhook sẽ tạm hoãn. *(nguồn không nói gì thêm)* | Hệ thống tạm hoãn gửi webhook *(chưa rõ khi nào, vì sao và có tự gửi lại không; cần xác nhận)*. |
 
 Ví dụ sai vì tự điền chỗ trống: nguồn ghi "Hệ thống thực hiện đồng bộ trạng thái giao dịch giữa các phân hệ liên quan nhằm đảm bảo tính nhất quán." Viết lại thành "PAY gửi trạng thái thanh toán cho OMS qua webhook." là sai, vì đã tự bịa tên phân hệ, chiều gửi và giao thức. Nên giữ ý chung của nguồn; nếu là đặc tả thì hỏi rõ ai gửi cho ai, khi nào và qua giao thức gì.
