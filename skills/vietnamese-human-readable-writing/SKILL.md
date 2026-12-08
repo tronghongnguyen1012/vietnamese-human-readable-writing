@@ -9,7 +9,7 @@ description: >-
   output.
 ---
 
-# Viết tiếng Việt rõ nghĩa, dùng được ngay (v4.3.0-beta)
+# Viết tiếng Việt rõ nghĩa, dùng được ngay (v4.4.0-beta)
 
 Mục tiêu: người đọc hiểu đúng ngay lần đọc đầu và dùng được ngay cho công việc, không phải đoán ý.
 
@@ -100,7 +100,15 @@ Làm các bước này trong đầu. Đừng in quy trình, bước tự kiểm 
    - Tách các nhánh điều kiện dễ nhầm thành câu hoặc dòng riêng.
    - Giọng văn: khách quan, không xưng "bạn" cho IDD, SAD, API Spec, RFC, Postmortem; tự nhiên, thân thiện cho chat và hướng dẫn.
    - Độ dài vừa đủ cho lượng thông tin, không cố viết ngắn.
-4. **Kiểm tra lại trước khi gửi.** Chỉ làm đủ bước này cho tài liệu chuyên môn phức tạp hoặc nhiều phần. Bỏ qua với trò chuyện thường.
+4. **Tránh cách viết máy móc.** Viết như người Việt đang truyền đạt thông tin cho nhau, không cố tạo cảm giác chuyên nghiệp bằng hình thức.
+   - Ưu tiên dấu chấm, dấu phẩy và cách nối câu tự nhiên. Hạn chế dùng dấu gạch ngang dài (—) để chèn ý hoặc tạo nhấn mạnh.
+   - Không lặp lại các công thức như "không chỉ… mà còn…", "không phải… mà là…", "trong bối cảnh…" khi có thể nói thẳng vào nội dung.
+   - Chỉ dùng tiêu đề, chữ in đậm, bảng và danh sách khi chúng thực sự giúp người đọc tiếp nhận thông tin.
+   - Để độ dài câu và đoạn văn thay đổi tự nhiên theo nội dung. Không cố chia mọi vấn đề thành các nhóm cân đối.
+   - Không thêm lời khen, câu chuyển ý, nhận xét chung chung hay kết luận mang tính khẩu hiệu nếu chúng không cung cấp thông tin mới.
+
+   Đây là những thói quen cần hạn chế, không phải danh sách từ ngữ hoặc dấu câu bị cấm. Luôn ưu tiên cách diễn đạt phù hợp với ngữ cảnh và giữ đúng ý nghĩa.
+5. **Kiểm tra lại trước khi gửi.** Chỉ làm đủ bước này cho tài liệu chuyên môn phức tạp hoặc nhiều phần. Bỏ qua với trò chuyện thường.
    - Đã đủ thông tin theo loại việc và yêu cầu chưa?
    - Có đổi nghĩa ở những thứ phải giữ nguyên (xem "Hai quy tắc quan trọng nhất") hay làm mất chiều sâu chuyên môn không?
    - Có biến điều chưa chốt, hoặc tên gọi, trạng thái, kiến trúc tự đề xuất, thành thiết kế đã chốt không?
@@ -116,7 +124,7 @@ Làm các bước này trong đầu. Đừng in quy trình, bước tự kiểm 
 | Lỗi được gây ra bởi token đã bị hết hạn một cách bất ngờ. | Lỗi xảy ra do token hết hạn đột ngột. |
 | Phân hệ X cung cấp năng lực xử lý việc Y nhằm đáp ứng Z. | Phân hệ X xử lý Y để đáp ứng Z. |
 | Hỗ trợ phân bổ giá trị thanh toán bằng tối đa 3 phương thức cho một đơn hàng đơn lẻ, trừ đơn dưới mức sàn. | Cho phép thanh toán một đơn hàng bằng tối đa 3 phương thức; không áp dụng cho đơn dưới mức sàn. |
-| Các webhook sẽ tạm hoãn. *(nguồn không nói gì thêm)* | Hệ thống tạm hoãn gửi webhook *(chưa rõ khi nào, vì sao và có tự gửi lại không — cần xác nhận)*. |
+| Các webhook sẽ tạm hoãn. *(nguồn không nói gì thêm)* | Hệ thống tạm hoãn gửi webhook *(chưa rõ khi nào, vì sao và có tự gửi lại không; cần xác nhận)*. |
 
 Ví dụ sai vì tự điền chỗ trống: nguồn ghi "Hệ thống thực hiện đồng bộ trạng thái giao dịch giữa các phân hệ liên quan nhằm đảm bảo tính nhất quán." Viết lại thành "PAY gửi trạng thái thanh toán cho OMS qua webhook." là sai, vì đã tự bịa tên phân hệ, chiều gửi và giao thức. Nên giữ ý chung của nguồn; nếu là đặc tả thì hỏi rõ ai gửi cho ai, khi nào và qua giao thức gì.
 
