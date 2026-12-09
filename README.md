@@ -6,14 +6,9 @@
 </p>
 
 <p align="center">
-  <strong>AI viết. Con người hiểu.</strong> — <em>AI writes. Humans understand.</em>
-</p>
-
-<p align="center">
-  <a href="https://github.com/tronghongnguyen1012/vietnamese-human-readable-writing/releases/tag/v4.2.0-beta"><img src="https://img.shields.io/badge/release-v4.2.0--beta-0F766E?style=flat-square" alt="Release v4.2.0-beta"></a>
+  <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/main-v4.5.0--beta-0F766E?style=flat-square" alt="Main branch v4.5.0-beta"></a>
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/spec-agentskills.io-1E293B?style=flat-square" alt="Agent Skills Spec"></a>
   <a href="https://skills.sh"><img src="https://img.shields.io/badge/CLI-skills.sh-0D9488?style=flat-square" alt="skills.sh"></a>
-  <img src="https://img.shields.io/badge/skill_id-vietnamese--human--readable--writing-334155?style=flat-square" alt="Skill ID">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-0F766E?style=flat-square" alt="MIT License"></a>
 </p>
 
@@ -21,122 +16,114 @@
   <strong>Tiếng Việt</strong> · <a href="./README.en.md">English</a> · <a href="./INSTALL.md">Cài đặt chi tiết</a> · <a href="./examples/README.md">Ví dụ thực tế</a> · <a href="./docs/compatibility-and-smoke-test.md">Kiểm thử &amp; Tương thích</a>
 </p>
 
----
+**ViWrite** là một Agent Skill giúp AI viết tiếng Việt tự nhiên, rõ nghĩa và đúng chuyên môn. Skill hướng AI đến cách giải thích của một người hiểu rõ vấn đề: biết người đọc cần gì, trình bày theo thứ tự dễ hiểu và giữ nguyên những dữ kiện quan trọng.
 
-**ViWrite** (tên gói cài đặt: [`vietnamese-human-readable-writing`](./skills/vietnamese-human-readable-writing/SKILL.md)) là một bộ quy tắc cài trực tiếp vào AI Coding Agent (Antigravity, Claude Code, Codex, Cursor). Sau khi cài, AI vẫn giữ nguyên thuật ngữ và logic kỹ thuật, nhưng viết tiếng Việt tự nhiên, đi thẳng vào việc cần làm và biết hỏi lại khi đề bài thiếu dữ kiện thay vì tự đoán bù.
+Dùng với Antigravity, Claude Code, Codex hoặc Cursor. Mã nguồn mở, miễn phí theo giấy phép MIT.
 
----
+## Cài đặt nhanh
 
-## Vì sao cần ViWrite?
+Cần Node.js (xem yêu cầu phiên bản trong [INSTALL.md](./INSTALL.md)). Chạy lệnh sau và chọn agent bạn đang dùng:
 
-Khi nhờ AI viết tài liệu hay trả lời bằng tiếng Việt, bạn thường gặp cảnh **mình hiểu rõ chuyên môn, đọc không vướng thuật ngữ nào, nhưng vẫn phải đọc lại 2–3 lần mới hiểu AI đang nói gì**:
+```bash
+npx skills add tronghongnguyen1012/vietnamese-human-readable-writing
+```
 
-1. **Câu viết theo kiểu dịch từ tiếng Anh:** Dồn hết điều kiện và ngoại lệ vào một câu dài 80–100 chữ, lặp nhiều cụm trang trọng rỗng (*"thực hiện việc..."*, *"tiến hành..."*, *"nhằm đảm bảo..."*).
-2. **Giấu ý chính xuống cuối bài:** Tin nhắn hay báo cáo mở đầu bằng vài dòng rào đón chung chung, khiến đồng nghiệp phải đọc hết mới thấy quyết định hoặc phần việc của mình.
-3. **Tự điền cho mượt khi đề bài còn thiếu ý:** Khi bạn đưa một câu yêu cầu còn bỏ ngỏ con số, đối tượng áp dụng hay trường hợp ngoại lệ, AI dễ tự viết thêm quy tắc cho câu nghe trôi chảy. Nếu không để ý, người đọc sẽ tưởng những chi tiết tự thêm đó đã được chốt.
+Nếu dùng Windows PowerShell và gặp lỗi chặn `npx.ps1`, hoặc chưa bật Developer Mode:
 
-### Khác gì với các công cụ chỉnh giọng văn (Humanizer)?
+```powershell
+npx.cmd --yes skills add tronghongnguyen1012/vietnamese-human-readable-writing --copy
+```
 
-Các công cụ chỉnh văn phong thường tập trung làm câu chữ trôi chảy hơn hoặc tự nhiên hơn trong giao tiếp. Với tài liệu kỹ thuật và sản phẩm, **nghe mượt chưa đủ — người đọc cần hiểu đúng để bắt tay vào làm ngay**.
+Thêm `-g` để cài cho mọi dự án thay vì chỉ dự án hiện tại. Sau khi cài, mở phiên làm việc mới và thử hỏi bằng tiếng Việt:
 
-| Khía cạnh | Công cụ chỉnh văn phong thông thường | ViWrite |
-|---|---|---|
-| **Mục tiêu chính** | Làm câu chữ tự nhiên, bớt sượng. | Giúp người đọc **hiểu đúng ngay lần đọc đầu** và dùng được ngay cho công việc. |
-| **Cách sắp xếp ý** | Thường chỉ sửa từng câu hoặc từng đoạn. | Đảo ý quan trọng lên đầu (tin nhắn, báo cáo) hoặc tách nhánh điều kiện–ngoại lệ rõ ràng (spec). |
-| **Giữ chi tiết kỹ thuật** | Dễ vô tình làm mờ ranh giới số (`>` hay `>=`), toán tử `và/hoặc` hoặc ngoại lệ. | Giữ nguyên thông số, điều kiện, API contract và đối chiếu nhất quán giữa chữ, bảng và sơ đồ. |
-| **Khi đầu vào thiếu dữ kiện** | Tùy công cụ; đôi khi đoán thêm để câu nghe liền mạch. | Tách rõ phần đã chắc chắn khỏi danh sách điểm cần chốt, **không tự bịa** chi tiết ngoài nguồn. |
+> Giải thích transaction outbox hoạt động như thế nào, vì sao cần nó và cho một ví dụ thực tế.
 
----
+Skill được thiết kế để agent tự nhận diện các yêu cầu viết tiếng Việt; bạn cũng có thể yêu cầu dùng `vietnamese-human-readable-writing` nếu agent hỗ trợ gọi skill trực tiếp. Không cần chạy một dịch vụ riêng.
 
-## AI thay đổi gì sau khi cài?
+**Lưu ý:** Đã kiểm thử Skills CLI trên Windows ở các phiên bản trước. Khả năng tự nạp skill đã được xác minh trên Antigravity v4.2 của skill; chưa kiểm thử live trên Claude Code, Codex, Cursor hoặc binary `agy` độc lập. Các gói native plugin vẫn ở mức thử nghiệm. Xem [cách cài, cập nhật, gỡ bỏ và ghim phiên bản](./INSTALL.md).
 
-*(Các trích đoạn `TEST-23` và `H2-10` dưới đây lấy nguyên văn từ kết quả chạy thử đã lưu; ví dụ gọt câu ngắn ngay bên dưới chỉ dùng để minh họa cách viết.)*
+## ViWrite giải quyết vấn đề gì?
 
-### 1. Gọn ý, tự nhiên nhưng không rơi thông số (`TEST-23`)
+Có những đoạn AI viết mà bạn hiểu từng thuật ngữ nhưng vẫn phải đọc lại vài lần mới nắm được ý. Một số câu nghe trôi chảy nhưng lại làm sai điều kiện nghiệp vụ hoặc tự thêm dữ kiện chưa được xác nhận.
 
-Trích nguyên văn từ [held-out-test.jsonl](./evaluation/held-out-test.jsonl) và bản chạy `Skill v4` trong [regression-v4-raw.jsonl](./evaluation/results-v2/regression-v4-raw.jsonl):
+ViWrite hướng AI đến cách viết rõ ràng hơn mà không làm mất chiều sâu chuyên môn.
 
-- **Đầu vào gốc (câu ghép 108 chữ, dịch sát tiếng Anh):**
-  > *"Cơ chế tự động mở rộng theo chiều ngang (HPA) được cấu hình để kích hoạt việc tăng số lượng pod khi mức sử dụng CPU trung bình vượt qua ngưỡng 75% được duy trì trong một cửa sổ thời gian là 3 phút. Tuy nhiên, việc thu hẹp quy mô (scale-in) bị trì hoãn bởi một khoảng thời gian ổn định mặc định là 5 phút nhằm ngăn chặn sự dao động liên tục của các pod (flapping), và số lượng bản sao không bao giờ được giảm xuống dưới mức tối thiểu là 2 hoặc vượt quá mức tối đa là 12."*
-- **Sau khi dùng ViWrite (`Skill v4` nguyên văn — tách 3 câu chủ động, giữ nguyên `75%`, `3 phút`, `5 phút`, `2`, `12`):**
-  > *"HPA (cơ chế tự động mở rộng theo chiều ngang) được cấu hình để tăng số lượng pod khi mức sử dụng CPU trung bình vượt ngưỡng 75% và duy trì trong 3 phút. Tuy nhiên, HPA trì hoãn quá trình thu hẹp quy mô (scale-in) theo khoảng thời gian ổn định mặc định 5 phút nhằm ngăn tình trạng pod dao động liên tục (flapping). Ngoài ra, số lượng bản sao không bao giờ giảm xuống dưới mức tối thiểu 2 và không vượt quá mức tối đa 12."*
+### Ví dụ trước và sau
 
-*(Ví dụ minh họa ngắn ngoài bộ kiểm thử: thay vì viết "Hệ thống tiến hành việc thực hiện gửi thông báo đến người dùng sau khi có sự hoàn tất của giao dịch", AI viết thẳng "Hệ thống gửi thông báo cho người dùng sau khi giao dịch hoàn tất.")*
+Các ví dụ ngắn dưới đây minh họa nguyên tắc của skill, không phải kết quả benchmark v4.5.
 
-### 2. Giữ trung thực khi yêu cầu còn thiếu tham số (`H2-10`)
+**Viết tự nhiên hơn**
+
+| Trước | Sau |
+|---|---|
+| Hệ thống tiến hành việc thực hiện gửi thông báo đến người dùng sau khi có sự hoàn tất của giao dịch. | Hệ thống gửi thông báo cho người dùng sau khi giao dịch hoàn tất. |
+
+**Giữ đúng quy tắc nghiệp vụ**
+
+| Nguồn | Cách viết rõ hơn |
+|---|---|
+| Hỗ trợ phân bổ giá trị thanh toán bằng tối đa 3 phương thức cho một đơn hàng đơn lẻ, trừ đơn dưới mức sàn. | Cho phép thanh toán một đơn hàng bằng tối đa 3 phương thức; không áp dụng cho đơn dưới mức sàn. |
+
+**Không tự điền dữ kiện còn thiếu**
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/before-after-dark.svg">
-    <img src="assets/before-after.svg" alt="So sánh nguyên văn ca H2-10" width="840">
+    <img src="assets/before-after.svg" alt="Ví dụ kiểm thử H2-10: xử lý nguồn còn thiếu dữ kiện" width="840">
   </picture>
 </p>
 
-Xem đủ 5 ca đối chiếu nguyên văn (hội thoại tự nhiên, tin nhắn Teams, Business Rule đa nghĩa, RFC PostgreSQL + Mermaid và ca `H2-10`) tại **[examples/](./examples/README.md)**.
-
----
+Hình trên là ca kiểm thử H2-10 từ các phiên bản trước. Xem [các ví dụ đầy đủ và đầu ra thực tế đã lưu](./examples/README.md).
 
 ## Khi nào nên dùng?
 
-- **Nên dùng:** Trò chuyện tiếng Việt hằng ngày; giải thích kiến thức và đánh đổi kiến trúc; nhắn tin Slack/Teams/Email công việc; viết PRD, BRD, User Story, Acceptance Criteria, Business Rule; soạn IDD, SAD, API Spec, RFC, Runbook; biên tập tài liệu tiếng Việt dịch sát tiếng Anh.
-- **Không dùng:** Yêu cầu chỉ viết code, giải toán thuần túy, hoặc hội thoại hoàn toàn bằng ngôn ngữ khác tiếng Việt.
+| Công việc | Skill hướng AI đến |
+|---|---|
+| Trò chuyện, hỏi đáp | Trả lời theo mạch hội thoại, không biến câu hỏi đơn giản thành báo cáo. |
+| Email, Slack, Teams, thông báo | Nêu rõ kết quả, ảnh hưởng và việc người nhận cần làm. |
+| Giải thích kiến thức, kỹ thuật | Giải thích cơ chế theo trình độ người đọc, giữ đủ chi tiết cần thiết. |
+| PRD, BRD, User Story, AC, Business Rule | Viết rõ điều kiện, ngoại lệ và những điểm cần chốt trước khi triển khai. |
+| IDD, SAD, API Spec, RFC, Runbook | Giữ chính xác thuật ngữ, tham số và sự nhất quán giữa văn bản, bảng, sơ đồ. |
+| Review, phân tích sự cố | Phân biệt điều đã kiểm chứng, giả thuyết và thông tin còn thiếu. |
 
----
+Không cần dùng cho tác vụ chỉ viết code, giải toán thuần túy hoặc không có đầu ra tiếng Việt.
 
-## Cài đặt nhanh
+## Skill hoạt động như thế nào?
 
-> **Khuyên dùng:** Cài qua [Skills CLI (`skills.sh`)](https://skills.sh) vì đã chạy thử thành công trên Windows. Các gói native plugin đi kèm trong repo đang ở trạng thái **`experimental`** do chưa kiểm chứng trực tiếp trên ứng dụng thật của từng hãng. Xem hướng dẫn đầy đủ, cập nhật, gỡ bỏ và copy thủ công tại **[INSTALL.md](./INSTALL.md)**.
+ViWrite không đặt mục tiêu ép mọi câu trả lời ngắn đi hay đánh lừa công cụ phát hiện AI. Mục tiêu là giúp người đọc hiểu đúng vấn đề và biết cách sử dụng thông tin.
 
-```bash
-# macOS / Linux (chọn agent tương tác)
-npx skills add tronghongnguyen1012/vietnamese-human-readable-writing
-```
+- Hiểu nội dung và người đọc trước khi viết; sắp xếp lại ý nếu cần, thay vì chỉ sửa từng câu.
+- Giữ nguyên ý nghĩa, kể cả sự khác biệt giữa `>` và `>=`, “có thể” và “sẽ”, “nên” và “phải”.
+- Không tự thêm dữ kiện. Với đặc tả, tách rõ những điểm còn thiếu hoặc mâu thuẫn; với văn bản gửi người đọc cuối, xử lý phù hợp ngữ cảnh.
+- Giải thích đủ cơ chế chuyên môn bằng cách diễn đạt dễ hiểu, giữ đúng thuật ngữ và gom các điều kiện của một quy tắc về cùng một chỗ.
+- Hạn chế văn phong máy móc, sáo ngữ, định dạng dày đặc và những kết luận không mang thêm thông tin.
 
-Trên **Windows PowerShell** (dùng `npx.cmd` nếu bị chặn `npx.ps1`, thêm `--copy` nếu chưa bật Developer Mode):
+Bạn có thể đọc toàn bộ hướng dẫn trong [SKILL.md](./skills/vietnamese-human-readable-writing/SKILL.md) và [tài liệu tham chiếu](./skills/vietnamese-human-readable-writing/references/). Agent chỉ cần mở tài liệu chuyên sâu khi loại công việc yêu cầu.
 
-```powershell
-# Cài cho dự án hiện tại
-npx.cmd --yes skills add tronghongnguyen1012/vietnamese-human-readable-writing --copy -y
+## Kết quả kiểm thử
 
-# Cài toàn cục (Global — dùng cho mọi dự án)
-npx.cmd --yes skills add tronghongnguyen1012/vietnamese-human-readable-writing -g --copy -y
+Các số liệu dưới đây thuộc những phiên bản đã được đánh giá, không phải benchmark của v4.5.
 
-# Cập nhật riêng dự án (-p) hoặc toàn cục (-g)
-npx.cmd --yes skills update -p -y
-npx.cmd --yes skills update -g -y
-```
+| Phiên bản | Kết quả |
+|---|---|
+| v4 | Thắng AI mặc định 20/24 ca (83,3%) trong chấm mù tự động; 0/24 so với 8/24 lỗi nghiêm trọng. |
+| v4.1 | 0/9 lỗi nghiêm trọng trên bộ hồi quy tập trung. |
+| v4.2 | 7/7 ca đạt Gate 0 (không có lỗi Critical/Major), trên Gemini 4 Neon; đã kiểm tra nạp skill native ở Antigravity workspace. |
 
-### Tóm tắt theo từng AI IDE / CLI
+Các vòng đánh giá có cỡ mẫu nhỏ, chủ yếu dùng model chấm và subagent. Thử nghiệm native v4.2 chưa tách được baseline 0-skill hoàn toàn do còn cài skill global v4.1. Chưa đo tốc độ đọc hiểu trên nhóm người đọc Việt Nam độc lập, và chưa đánh giá lại đầy đủ chất lượng v4.3–v4.5. Kết quả trên không bảo đảm mọi model hay mọi văn bản đều cải thiện.
 
-| Nền tảng | Lệnh khuyên dùng (`skills.sh`) | Thư mục lưu Skill | Native Plugin (`experimental` — chưa test live) |
-|---|---|---|---|
-| **Claude Code / Desktop** | Thêm `-a claude-code` | `.claude/skills/` · `~/.claude/skills/` | `/plugin marketplace add tronghongnguyen1012/vietnamese-human-readable-writing` → `/plugin install vietnamese-human-readable-writing@vietnamese-human-readable-writing` |
-| **OpenAI Codex (CLI / App / IDE)** | Thêm `-a codex` | `.agents/skills/` · `~/.agents/skills/` | Mở repo trong Codex và chọn plugin qua `/plugins` (`.codex-plugin/`, `.agents/plugins/marketplace.json`) |
-| **Antigravity (IDE / App / CLI)** | Thêm `-a antigravity` | `.agents/skills/` · `~/.gemini/config/skills/` | `agy plugin install https://github.com/tronghongnguyen1012/vietnamese-human-readable-writing` |
-| **Cursor** | Thêm `-a cursor` | `.agents/skills/` · `~/.cursor/skills/` | Có sẵn [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json) |
+Đọc [báo cáo native v4.2](./evaluation/v4.2-rc/native-validation-report.md), [đánh giá v4.1](./evaluation/v4.1-stabilization-report.md), [bộ dữ liệu và kết quả](./evaluation/) hoặc [ma trận tương thích](./docs/compatibility-and-smoke-test.md).
 
----
+## Tài liệu và đóng góp
 
-## Đã kiểm chứng tới đâu?
+| Tài liệu | Nội dung |
+|---|---|
+| [INSTALL.md](./INSTALL.md) | Cài đặt, cập nhật, gỡ bỏ và cài theo từng agent. |
+| [Examples](./examples/README.md) | Ví dụ đầu vào và đầu ra thực tế. |
+| [CHANGELOG.md](./CHANGELOG.md) | Lịch sử phiên bản, thay đổi và trạng thái kiểm thử. |
+| [Evaluation](./evaluation/) | Bộ kiểm thử, kết quả thô và báo cáo. |
+| [Research](./research/research-report.md) · [Design decisions](./docs/DESIGN_DECISIONS.md) | Cơ sở nghiên cứu và quyết định thiết kế. |
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/benchmark-chart-dark.svg">
-    <img src="assets/benchmark-chart.svg" alt="Kết quả Kiểm thử — ViWrite" width="840">
-  </picture>
-</p>
+Nếu gặp câu trả lời khó hiểu, sai nghĩa hoặc thiếu dữ kiện sau khi dùng ViWrite, hãy mở [GitHub Issue](https://github.com/tronghongnguyen1012/vietnamese-human-readable-writing/issues). Nếu có thể, gửi kèm câu hỏi gốc, đầu ra, model/agent và phiên bản skill; nhớ loại bỏ thông tin riêng tư hoặc dữ liệu nội bộ.
 
-- **Kết quả chấm mù tự động (lịch sử `v4` / `v4.1.0-beta`):** Trên 24 tình huống mới ([held-out-v2.jsonl](./evaluation/held-out-v2.jsonl), sinh bằng `flash`, chấm chéo 2 lượt bởi `pro`), `Skill v4` thắng **`20/24 (83,3%)`** trước AI mặc định (`0/24` vs `8/24` lỗi nghiêm trọng) và thắng **`17/24 (70,8%)`** trước prompt 6 quy tắc (`1/24*` vs `8/24` lỗi nghiêm trọng). Bản vá **`v4.1.0-beta`** đạt **`0/9` lỗi nghiêm trọng** trên 9 ca hồi quy tập trung.
-- **Cập nhật & Kiểm chứng Native ở `v4.2.0-beta` ([chi tiết báo cáo](./evaluation/v4.2-rc/native-validation-report.md)):** Tinh chỉnh quy trình viết trên nền `v4.1` (tách 5 chế độ tác vụ để không lộ danh sách điểm thiếu vào thông báo/email cho người đọc cuối, cho phép tái cấu trúc theo nghĩa và trình tự linh hoạt hơn, siết kiểm tra `có thể`/`sẽ`, phạm vi áp dụng và thuật ngữ nghiệp vụ). Smoke test native trên Antigravity xác nhận override project-local `.agents/skills/` nạp đúng `SKILL.md` v4.2 và không kích hoạt nhầm với `pytest`. Trên 7 ca đối chứng tập trung (`Gemini 4 Neon`), `v4.2` đạt **`7/7` Gate 0 PASS** (`0` Critical/Major, `1` Minor ở ca mới `NV-06`) so với `6/6` `v4.1 native` (`1` Minor / thiếu `2` mục bảo toàn trạng thái chưa chốt ở `NV-04`).
-- **Những gì đã kiểm chứng về cài đặt:** Đã xác minh manifest/schema, chạy thành công `skills.sh` trên Windows (tìm thấy đúng 1 skill, cài project-local, cài global cô lập, cập nhật `-p` và copy thủ công lặp lại không bị lồng thư mục). Đánh giá chất lượng diện rộng `v4`/`v4.1` chạy qua subagent; smoke test `v4.2` đã xác minh native workspace override trên Antigravity.
-- **Giới hạn & Minh bạch dữ liệu:** Các vòng thử nghiệm dẫn tới `v4.2.0-beta` chỉ mang tính **định hướng thiết kế** trên mẫu nhỏ (`7` ca đối chứng + [nhật ký chấm mù 1 người dùng](./evaluation/v4.2-rc/human-evaluation-log.md)), **không phải bằng chứng thống kê** rằng `v4.2.0-beta` vượt trội tuyệt đối; trong môi trường Antigravity vẫn cài global `v4.1` nên chưa tách được một baseline Gemini 0-skill thuần túy ([đính chính log thí nghiệm cũ](./evaluation/v4.2-rc/prior-experiments-errata.md)). Ngoài Antigravity, chưa chạy thử live trên **Claude Code, Codex, Cursor** hay binary `agy` CLI độc lập; chưa đo tốc độ đọc hiểu thực tế (*Time to Correct Understanding*) trên nhóm người đọc Việt Nam độc lập ([quy trình dự kiến](./evaluation/human-eval-protocol.md)). Xem bảng 6 tầng tại **[docs/compatibility-and-smoke-test.md](./docs/compatibility-and-smoke-test.md)**.
-
----
-
-## Tài liệu Chi tiết & Giấy phép
-
-- **Cài đặt & Ví dụ:** [INSTALL.md](./INSTALL.md) · [examples/README.md](./examples/README.md) · [CHANGELOG.md](./CHANGELOG.md)
-- **Bộ Skill cài đặt:** [`skills/vietnamese-human-readable-writing/SKILL.md`](./skills/vietnamese-human-readable-writing/SKILL.md) (91 dòng) và [`references/`](./skills/vietnamese-human-readable-writing/references/)
-- **Nghiên cứu & Kiểm thử:** [docs/compatibility-and-smoke-test.md](./docs/compatibility-and-smoke-test.md) · [docs/DESIGN_DECISIONS.md](./docs/DESIGN_DECISIONS.md) · [docs/REVIEW-FINDINGS.md](./docs/REVIEW-FINDINGS.md) · [research/research-report.md](./research/research-report.md) · [evaluation/v4.1-stabilization-report.md](./evaluation/v4.1-stabilization-report.md) · [evaluation/v4.2-rc/native-validation-report.md](./evaluation/v4.2-rc/native-validation-report.md) · Archive tags: [`archive/experiment-semantic-reconstruction`](https://github.com/tronghongnguyen1012/vietnamese-human-readable-writing/tree/archive/experiment-semantic-reconstruction) & [`archive/experiment-v5-communication-first`](https://github.com/tronghongnguyen1012/vietnamese-human-readable-writing/tree/archive/experiment-v5-communication-first)
-- **Giấy phép:** Phân phối theo **[MIT License](./LICENSE)** (`Copyright (c) 2026 Trong Nguyen (tronghongnguyen1012)`).
-- **Báo lỗi / Góp ý:** Mở [GitHub Issues](https://github.com/tronghongnguyen1012/vietnamese-human-readable-writing/issues) kèm câu hỏi gốc và đoạn trả lời gặp lỗi.
+ViWrite được phân phối theo [MIT License](./LICENSE).
