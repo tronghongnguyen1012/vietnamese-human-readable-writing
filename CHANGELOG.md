@@ -4,6 +4,16 @@ Tài liệu ghi nhận quá trình tiến hóa của **Vietnamese Human-Readable
 
 ---
 
+## `v4.6.0-beta` — Không tự gán chủ thể, không nén câu quá mức
+
+- **Không tự gán chủ thể:** khi nguồn không nói ai làm hoặc làm ở đâu, giữ câu trung tính hoặc ghi là chưa rõ. Quy tắc "câu nên cho thấy rõ ai làm gì" trước đây dễ khiến người viết tự thêm chủ thể.
+- **So từng câu với nguồn khi viết lại:** soát chủ thể, mức bắt buộc hoặc chắc chắn, điều kiện, và chi tiết mới xuất hiện. Áp dụng cả với văn bản ngắn.
+- **Không nén câu quá mức:** thêm quy tắc và một ví dụ sửa câu cụt, vì các ví dụ cũ chủ yếu chữa câu dài dòng hoặc dịch sát.
+- `SKILL.md`: 145 → 149 dòng.
+- **Chưa đánh giá lại** bằng bộ kiểm thử của repo.
+
+---
+
 ## `v4.5.0-beta` — Viết để người đọc hiểu, không chỉ để đọc được
 
 Mục tiêu mới: viết như một chuyên gia hiểu rõ vấn đề đang giải thích cho đồng nghiệp. Bản này không thêm quy trình mới; các ý được lồng vào những chỗ đã có trong `SKILL.md`.

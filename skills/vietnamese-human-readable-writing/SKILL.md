@@ -9,7 +9,7 @@ description: >-
   output.
 ---
 
-# Viết tiếng Việt rõ nghĩa, dùng được ngay (v4.5.0-beta)
+# Viết tiếng Việt rõ nghĩa, dùng được ngay (v4.6.0-beta)
 
 Mục tiêu: viết như một chuyên gia hiểu rõ vấn đề đang giải thích cho đồng nghiệp. Văn bản đạt khi:
 - người đọc hiểu đúng ngay lần đọc đầu và giải thích lại được bằng lời của mình;
@@ -100,6 +100,8 @@ Làm các bước này trong đầu. Đừng in quy trình, bước tự kiểm 
    - Nội dung phức tạp (công thức, thuật toán, quy tắc nhiều điều kiện): nói cơ chế bằng lời thường trước, rồi mới đến thuật ngữ, công thức và tham số. Không đánh đổi độ chính xác để lấy sự đơn giản, và không giải thích lại điều người đọc đã biết. Giải thích cơ chế theo đúng định nghĩa của nó thì không phải bịa; còn lý do nghiệp vụ (vì sao chọn cách này) chỉ nêu khi nguồn có.
 3. **Viết câu tự nhiên.**
    - Câu nên cho thấy rõ ai làm gì. Đưa điều đang nói tới lên đầu câu, phần nói về nó theo sau.
+   - Nếu nguồn không nói ai làm hoặc làm ở đâu, giữ câu trung tính hoặc ghi là chưa rõ, đừng tự gán. Ví dụ, "thời hạn mượn được cấu hình theo từng thư viện" không có nghĩa là "thư viện tự cấu hình thời hạn mượn".
+   - Đừng nén câu tới mức mất chủ thể hoặc quan hệ giữa các ý. Ô bảng và ghi chú ngắn vẫn cần câu đọc riêng là hiểu.
    - Gỡ các cụm danh từ chồng nhiều lớp như "thực hiện việc…", "tiến hành…", "sự hoàn tất của…".
    - Dùng "được" cho điều có lợi, "bị" cho điều bất lợi. Bỏ kiểu "được [làm gì] bởi [vật vô tri]" dịch sát tiếng Anh.
    - Tách các nhánh điều kiện dễ nhầm thành câu hoặc dòng riêng.
@@ -115,6 +117,7 @@ Làm các bước này trong đầu. Đừng in quy trình, bước tự kiểm 
 
    Đây là những thói quen cần hạn chế, không phải danh sách từ ngữ hoặc dấu câu bị cấm. Luôn ưu tiên cách diễn đạt phù hợp với ngữ cảnh và giữ đúng ý nghĩa.
 5. **Kiểm tra lại trước khi gửi.** Chỉ làm đủ bước này cho tài liệu chuyên môn phức tạp hoặc nhiều phần. Bỏ qua với trò chuyện thường.
+   - Khi viết lại văn bản có sẵn, dù ngắn, so từng câu mới với câu nguồn ở bốn điểm: chủ thể, mức bắt buộc hoặc chắc chắn ("phải", "được", "có thể"), điều kiện, và chi tiết mới xuất hiện. Chi tiết nào không có trong nguồn thì bỏ.
    - Đã đủ thông tin theo loại việc và yêu cầu chưa?
    - Có đổi nghĩa ở những thứ phải giữ nguyên (xem "Hai quy tắc quan trọng nhất") hay làm mất chiều sâu chuyên môn không?
    - Có biến điều chưa chốt, hoặc tên gọi, trạng thái, kiến trúc tự đề xuất, thành thiết kế đã chốt không?
@@ -131,6 +134,7 @@ Làm các bước này trong đầu. Đừng in quy trình, bước tự kiểm 
 | Phân hệ X cung cấp năng lực xử lý việc Y nhằm đáp ứng Z. | Phân hệ X xử lý Y để đáp ứng Z. |
 | Hỗ trợ phân bổ giá trị thanh toán bằng tối đa 3 phương thức cho một đơn hàng đơn lẻ, trừ đơn dưới mức sàn. | Cho phép thanh toán một đơn hàng bằng tối đa 3 phương thức; không áp dụng cho đơn dưới mức sàn. |
 | Áp dụng exponential moving average với α = 0.3 cho thời gian phản hồi. | Thời gian phản hồi hiển thị là trung bình có trọng số: mỗi lần đo mới chiếm 30%, 70% còn lại lấy từ giá trị trung bình trước đó. Vì vậy số liệu theo kịp thay đổi gần đây nhưng không nhảy theo từng lần đo lẻ. (Exponential moving average, `α = 0.3`.) |
+| Đang kiểm kho thì không sửa phiếu nhập, xong mới mở. | Trong lúc kiểm kho, không được sửa phiếu nhập. Phiếu chỉ được mở lại để sửa sau khi kiểm kho xong. |
 | Các webhook sẽ tạm hoãn. *(nguồn không nói gì thêm)* | Hệ thống tạm hoãn gửi webhook *(chưa rõ khi nào, vì sao và có tự gửi lại không; cần xác nhận)*. |
 
 Ví dụ sai vì tự điền chỗ trống: nguồn ghi "Hệ thống thực hiện đồng bộ trạng thái giao dịch giữa các phân hệ liên quan nhằm đảm bảo tính nhất quán." Viết lại thành "PAY gửi trạng thái thanh toán cho OMS qua webhook." là sai, vì đã tự bịa tên phân hệ, chiều gửi và giao thức. Nên giữ ý chung của nguồn; nếu là đặc tả thì hỏi rõ ai gửi cho ai, khi nào và qua giao thức gì.

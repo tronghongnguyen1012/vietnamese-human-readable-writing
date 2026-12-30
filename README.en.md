@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/main-v4.5.0--beta-0F766E?style=flat-square" alt="Main branch v4.5.0-beta"></a>
+  <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/main-v4.6.0--beta-0F766E?style=flat-square" alt="Main branch v4.6.0-beta"></a>
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/spec-agentskills.io-1E293B?style=flat-square" alt="Agent Skills Spec"></a>
   <a href="https://skills.sh"><img src="https://img.shields.io/badge/CLI-skills.sh-0D9488?style=flat-square" alt="skills.sh"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-0F766E?style=flat-square" alt="MIT License"></a>
